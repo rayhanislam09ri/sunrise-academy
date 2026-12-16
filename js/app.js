@@ -1,0 +1,202 @@
+// Sunrise Academy — interactive features
+"use strict";
+
+/* ---------- Data ---------- */
+const COURSES = [
+  { icon: "🧸", title: "Play Group & Nursery", level: "primary", fee: "৳1,000/mo", color: "#f472b6",
+    desc: "Play-based early learning with phonics, rhymes, drawing and motor-skill activities." },
+  { icon: "✏️", title: "Primary (Class 1–5)", level: "primary", fee: "৳1,200/mo", color: "#38bdf8",
+    desc: "Strong foundation in Bangla, English, Maths and Science with weekly class tests." },
+  { icon: "📐", title: "Junior Secondary (Class 6–8)", level: "secondary", fee: "৳1,500/mo", color: "#34d399",
+    desc: "Concept-based learning with ICT, agriculture and home science practical classes." },
+  { icon: "🔬", title: "SSC Science (Class 9–10)", level: "secondary", fee: "৳1,800/mo", color: "#818cf8",
+    desc: "Physics, Chemistry, Biology and Higher Maths with full lab practical support." },
+  { icon: "💼", title: "SSC Business Studies", level: "secondary", fee: "৳1,800/mo", color: "#fbbf24",
+    desc: "Accounting, Finance & Banking and Business Entrepreneurship with project work." },
+  { icon: "📜", title: "SSC Humanities", level: "secondary", fee: "৳1,800/mo", color: "#fb923c",
+    desc: "Bangladesh & Global Studies, Geography and Civics taught with maps and field work." },
+  { icon: "🧪", title: "HSC Science", level: "college", fee: "৳2,500/mo", color: "#6366f1",
+    desc: "Board-focused preparation plus medical and engineering admission coaching support." },
+  { icon: "🏦", title: "HSC Business Studies", level: "college", fee: "৳2,500/mo", color: "#0ea5e9",
+    desc: "Accounting, Marketing and Production Management with real business case studies." },
+  { icon: "🌍", title: "HSC Humanities", level: "college", fee: "৳2,500/mo", color: "#10b981",
+    desc: "Logic, Islamic History, Social Work and Geography for university admission success." },
+  { icon: "💻", title: "Computer & ICT Club", level: "extra", fee: "৳500/mo", color: "#8b5cf6",
+    desc: "Typing, MS Office, basic programming and web design for Class 6 and above." },
+  { icon: "🗣️", title: "Spoken English Course", level: "extra", fee: "৳800/mo", color: "#ec4899",
+    desc: "Conversation practice, presentation skills and debate training every weekend." },
+  { icon: "🎨", title: "Art, Music & Sports", level: "extra", fee: "৳400/mo", color: "#f97316",
+    desc: "Drawing, singing, football and cricket coaching by specialist instructors." },
+];
+
+const NOTICES = [
+  { day: "20", month: "Dec 2026", title: "Admission Open — Session 2027", badge: "New",
+    text: "Admission forms for Play Group to Class 9 and HSC 1st Year are available online and at the campus office. Limited seats." },
+  { day: "28", month: "Dec 2026", title: "Annual Result Publication",
+    text: "Results of the annual examination (Class 1–9) will be published at 11:00 AM in the school auditorium. Guardians are requested to attend." },
+  { day: "05", month: "Jan 2027", title: "New Session Classes Begin",
+    text: "Classes for the new academic session start on 5 January. Students must collect new books and the class routine by 3 January." },
+  { day: "12", month: "Jan 2027", title: "Annual Sports Day",
+    text: "Annual sports competition will be held on the school field. Interested students should register with their class teacher by 8 January." },
+  { day: "20", month: "Jan 2027", title: "Science Fair & Project Exhibition",
+    text: "Students of Class 6–12 can submit science projects. Best three projects will receive certificates and prizes." },
+];
+
+const TEACHERS = [
+  { name: "Md. Abdul Karim", role: "Principal", subject: "M.A. in English, 22 yrs experience", color: "#1d4ed8" },
+  { name: "Fatema Begum", role: "Vice Principal", subject: "M.Sc. in Mathematics", color: "#db2777" },
+  { name: "Engr. Tanvir Hasan", role: "Head of Science", subject: "B.Sc. in Physics, BUET", color: "#059669" },
+  { name: "Sharmin Akter", role: "Head of ICT", subject: "B.Sc. in Computer Science", color: "#7c3aed" },
+  { name: "Rafiqul Islam", role: "Senior Teacher", subject: "M.Com. in Accounting", color: "#d97706" },
+  { name: "Selina Akter", role: "Senior Teacher", subject: "M.A. in Bangla Literature", color: "#0891b2" },
+  { name: "Kamrul Hasan", role: "Sports Instructor", subject: "B.P.Ed., National Athlete", color: "#65a30d" },
+  { name: "Priya Rani Das", role: "Art & Music Teacher", subject: "M.F.A., Dhaka University", color: "#e11d48" },
+];
+
+const LEVEL_LABEL = { primary: "Primary", secondary: "Secondary", college: "College", extra: "Extra Curricular" };
+
+/* ---------- Mobile menu ---------- */
+const navToggle = document.getElementById("navToggle");
+const navLinks = document.getElementById("navLinks");
+navToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
+navLinks.addEventListener("click", (e) => {
+  if (e.target.tagName === "A") navLinks.classList.remove("open");
+});
+
+/* ---------- Animated counters ---------- */
+const counters = document.querySelectorAll("[data-count]");
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = Number(el.dataset.count);
+    const step = Math.max(1, Math.ceil(target / 60));
+    let current = 0;
+    const tick = () => {
+      current = Math.min(target, current + step);
+      el.textContent = current.toLocaleString() + (current === target && target >= 1000 ? "+" : "");
+      if (current < target) requestAnimationFrame(tick);
+    };
+    tick();
+    counterObserver.unobserve(el);
+  });
+}, { threshold: 0.5 });
+counters.forEach((el) => counterObserver.observe(el));
+
+/* ---------- Courses: render, search, filter ---------- */
+const courseGrid = document.getElementById("courseGrid");
+const courseEmpty = document.getElementById("courseEmpty");
+const courseSearch = document.getElementById("courseSearch");
+let activeFilter = "all";
+
+function renderCourses() {
+  const query = courseSearch.value.trim().toLowerCase();
+  const visible = COURSES.filter((course) => {
+    const matchesFilter = activeFilter === "all" || course.level === activeFilter;
+    const matchesSearch = !query ||
+      course.title.toLowerCase().includes(query) ||
+      course.desc.toLowerCase().includes(query) ||
+      LEVEL_LABEL[course.level].toLowerCase().includes(query);
+    return matchesFilter && matchesSearch;
+  });
+
+  courseGrid.innerHTML = visible.map((course) => `
+    <article class="course">
+      <div class="course-head" style="background:linear-gradient(135deg, ${course.color}, ${course.color}bb)">${course.icon}</div>
+      <div class="course-body">
+        <h3>${course.title}</h3>
+        <p>${course.desc}</p>
+        <div class="course-meta">
+          <span class="fee">${course.fee}</span>
+          <span class="tag">${LEVEL_LABEL[course.level]}</span>
+        </div>
+      </div>
+    </article>`).join("");
+
+  courseEmpty.hidden = visible.length > 0;
+}
+
+courseSearch.addEventListener("input", renderCourses);
+document.getElementById("filterRow").addEventListener("click", (e) => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+  chip.classList.add("active");
+  activeFilter = chip.dataset.filter;
+  renderCourses();
+});
+renderCourses();
+
+/* ---------- Notices ---------- */
+document.getElementById("noticeList").innerHTML = NOTICES.map((notice) => `
+  <article class="notice">
+    <div class="notice-date"><strong>${notice.day}</strong>${notice.month}</div>
+    <div>
+      <h3>${notice.title}${notice.badge ? `<span class="badge">${notice.badge}</span>` : ""}</h3>
+      <p>${notice.text}</p>
+    </div>
+  </article>`).join("");
+
+document.getElementById("miniNotice").innerHTML = NOTICES.slice(0, 3).map((notice) => `
+  <li><strong>${notice.title}</strong><small>${notice.day} ${notice.month}</small></li>`).join("");
+
+/* ---------- Teachers ---------- */
+document.getElementById("teacherGrid").innerHTML = TEACHERS.map((teacher) => {
+  const initials = teacher.name.replace(/^(Md\.|Engr\.)\s*/, "").split(" ")
+    .slice(0, 2).map((word) => word[0]).join("");
+  return `
+  <article class="teacher">
+    <div class="avatar" style="background:${teacher.color}">${initials}</div>
+    <h3>${teacher.name}</h3>
+    <p><strong>${teacher.role}</strong></p>
+    <p>${teacher.subject}</p>
+  </article>`;
+}).join("");
+
+/* ---------- Admission form ---------- */
+const form = document.getElementById("admissionForm");
+const formError = document.getElementById("formError");
+const toast = document.getElementById("toast");
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.hidden = false;
+  setTimeout(() => { toast.hidden = true; }, 4500);
+}
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("fName").value.trim();
+  const phone = document.getElementById("fPhone").value.trim();
+  const className = document.getElementById("fClass").value;
+
+  const problems = [];
+  if (name.length < 3) problems.push("Please enter the student's full name.");
+  if (!/^01[3-9]\d{8}$/.test(phone)) problems.push("Enter a valid 11-digit mobile number (01XXXXXXXXX).");
+  if (!className) problems.push("Please select the class you are applying for.");
+
+  if (problems.length) {
+    formError.innerHTML = problems.join("<br>");
+    formError.hidden = false;
+    return;
+  }
+  formError.hidden = true;
+
+  const application = {
+    id: "SA-2027-" + Math.floor(1000 + Math.random() * 9000),
+    name, phone, className,
+    dob: document.getElementById("fDob").value,
+    previousSchool: document.getElementById("fPrev").value.trim(),
+    message: document.getElementById("fMsg").value.trim(),
+    submittedAt: new Date().toISOString(),
+  };
+  const saved = JSON.parse(localStorage.getItem("sunriseApplications") || "[]");
+  saved.push(application);
+  localStorage.setItem("sunriseApplications", JSON.stringify(saved));
+
+  form.reset();
+  showToast(`✅ Application received! Your ID is ${application.id}. We will call ${phone} soon.`);
+});
+
+/* ---------- Footer year ---------- */
+document.getElementById("year").textContent = new Date().getFullYear();

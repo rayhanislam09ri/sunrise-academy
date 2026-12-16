@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunrise Academy — School & College, Savar, Dhaka</title>
+<meta name="description" content="Sunrise Academy is a school and college in Savar, Dhaka offering quality education from Play Group to HSC with experienced teachers, modern labs and a caring campus.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <span>📞 +880 1700-000000</span>
+    <span>✉️ info@sunriseacademy.edu.bd</span>
+    <span class="topbar-hide">🕘 Sat–Thu, 8:00 AM – 4:00 PM</span>
+  </div>
+</header>
+
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a class="brand" href="#">
+      <span class="brand-mark">🎓</span>
+      <span class="brand-text">Sunrise <strong>Academy</strong><small>School &amp; College · Est. 2009</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#notice">Notice</a></li>
+      <li><a href="#teachers">Teachers</a></li>
+      <li><a href="#admission" class="nav-cta">Admission Open</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="hero-badge">🎉 Admission Open for Session 2027</p>
+      <h1>Building Bright Futures, <span>One Student at a Time</span></h1>
+      <p class="hero-sub">From Play Group to HSC, Sunrise Academy combines caring teachers, modern science and computer labs, and a safe green campus in the heart of Savar.</p>
+      <div class="hero-actions">
+        <a href="#admission" class="btn btn-primary">Apply for Admission</a>
+        <a href="#courses" class="btn btn-ghost">Explore Courses</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong data-count="3200">0</strong><small>Students</small></div>
+        <div><strong data-count="145">0</strong><small>Teachers</small></div>
+        <div><strong data-count="98">0</strong><small>% Board Pass</small></div>
+        <div><strong data-count="17">0</strong><small>Years of Service</small></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>📌 Latest Notice</h3>
+      <ul class="mini-notice" id="miniNotice"></ul>
+      <a href="#notice" class="mini-link">View all notices →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container">
+    <p class="eyebrow">Why Sunrise Academy</p>
+    <h2 class="section-title">A Campus Where Students Love to Learn</h2>
+    <div class="feature-grid">
+      <article class="feature"><span>👩‍🏫</span><h3>Experienced Teachers</h3><p>Subject-specialist teachers with regular training and personal care for every student.</p></article>
+      <article class="feature"><span>🔬</span><h3>Modern Labs</h3><p>Physics, chemistry, biology and computer labs for hands-on practical learning.</p></article>
+      <article class="feature"><span>📚</span><h3>Rich Library</h3><p>Over 12,000 books, journals and a quiet reading room open for all classes.</p></article>
+      <article class="feature"><span>🏃</span><h3>Sports &amp; Culture</h3><p>Annual sports, debate, science fair, art and cultural programmes all year round.</p></article>
+      <article class="feature"><span>🚌</span><h3>Safe Transport</h3><p>Own bus service on Savar, Ashulia and Dhamrai routes with trained attendants.</p></article>
+      <article class="feature"><span>💻</span><h3>Digital Classroom</h3><p>Multimedia classes, online results and SMS updates for guardians.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="courses">
+  <div class="container">
+    <p class="eyebrow">Our Courses</p>
+    <h2 class="section-title">Classes &amp; Programmes</h2>
+
+    <div class="course-tools">
+      <input type="search" id="courseSearch" placeholder="🔍 Search course, e.g. Science, HSC, Class 6...">
+      <div class="filter-row" id="filterRow">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="primary">Primary</button>
+        <button class="chip" data-filter="secondary">Secondary</button>
+        <button class="chip" data-filter="college">College</button>
+        <button class="chip" data-filter="extra">Extra Curricular</button>
+      </div>
+    </div>
+
+    <div class="course-grid" id="courseGrid"></div>
+    <p class="empty-msg" id="courseEmpty" hidden>No course found. Try another keyword.</p>
+  </div>
+</section>
+
+<section class="section" id="notice">
+  <div class="container">
+    <p class="eyebrow">Notice Board</p>
+    <h2 class="section-title">Latest Notices &amp; Events</h2>
+    <div class="notice-list" id="noticeList"></div>
+  </div>
+</section>
+
+<section class="section section-alt" id="teachers">
+  <div class="container">
+    <p class="eyebrow">Our Faculty</p>
+    <h2 class="section-title">Meet Our Teachers</h2>
+    <div class="teacher-grid" id="teacherGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="admission">
+  <div class="container admission-grid">
+    <div>
+      <p class="eyebrow">Admission 2027</p>
+      <h2 class="section-title left">Apply Online in 2 Minutes</h2>
+      <p class="muted">Fill in the form and our admission office will call you to confirm the seat and the next steps. You can also visit the campus office Saturday to Thursday, 9 AM – 3 PM.</p>
+      <ul class="steps">
+        <li><strong>1.</strong> Submit the online application form</li>
+        <li><strong>2.</strong> Attend a short assessment / viva</li>
+        <li><strong>3.</strong> Confirm seat with admission fee</li>
+        <li><strong>4.</strong> Collect books, uniform and class routine</li>
+      </ul>
+      <div class="fee-box">
+        <h4>Monthly Tuition (2027)</h4>
+        <p>Primary ৳1,200 · Secondary ৳1,800 · College ৳2,500</p>
+        <small>Sibling discount 20% · Merit scholarship available</small>
+      </div>
+    </div>
+
+    <form class="admission-form" id="admissionForm" novalidate>
+      <h3>Admission Application</h3>
+      <label>Student Name *
+        <input type="text" id="fName" placeholder="e.g. Ariful Islam" required>
+      </label>
+      <label>Guardian Mobile *
+        <input type="tel" id="fPhone" placeholder="01XXXXXXXXX" required>
+      </label>
+      <label>Applying for Class *
+        <select id="fClass" required>
+          <option value="">Select class</option>
+          <option>Play Group</option><option>Nursery</option><option>Class 1</option>
+          <option>Class 2</option><option>Class 3</option><option>Class 4</option>
+          <option>Class 5</option><option>Class 6</option><option>Class 7</option>
+          <option>Class 8</option><option>Class 9 (Science)</option>
+          <option>Class 9 (Business Studies)</option><option>Class 9 (Humanities)</option>
+          <option>HSC Science</option><option>HSC Business Studies</option><option>HSC Humanities</option>
+        </select>
+      </label>
+      <label>Date of Birth
+        <input type="date" id="fDob">
+      </label>
+      <label>Previous School (if any)
+        <input type="text" id="fPrev" placeholder="Previous school name">
+      </label>
+      <label>Message
+        <textarea id="fMsg" rows="3" placeholder="Any question for us?"></textarea>
+      </label>
+      <p class="form-error" id="formError" hidden></p>
+      <button type="submit" class="btn btn-primary btn-block">Submit Application</button>
+      <p class="form-note">Demo form — submissions are saved in your browser only.</p>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="footer-brand">🎓 Sunrise Academy</p>
+      <p>Bank Colony, Savar, Dhaka-1340<br>School &amp; College · EIIN: 123456</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <a href="#about">About Us</a><a href="#courses">Courses</a>
+      <a href="#notice">Notice Board</a><a href="#admission">Admission</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>📞 +880 1700-000000<br>✉️ info@sunriseacademy.edu.bd</p>
+    </div>
+  </div>
+  <p class="copyright">© <span id="year"></span> Sunrise Academy. All rights reserved.</p>
+</footer>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
