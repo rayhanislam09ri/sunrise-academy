@@ -334,3 +334,21 @@ function showSuccessSummary(application) {
 
 /* Print application button */
 document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+/* Back to top and active nav highlight */
+const backTop = document.getElementById("backTop");
+window.addEventListener("scroll", () => { backTop.hidden = window.scrollY < 600; }, { passive: true });
+backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+const navAnchors = document.querySelectorAll(".nav-links a[href^='#']");
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    navAnchors.forEach((link) =>
+      link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id));
+  });
+}, { rootMargin: "-40% 0px -55% 0px" });
+["home", "about", "courses", "notice", "teachers", "results", "admission"].forEach((id) => {
+  const section = document.getElementById(id);
+  if (section) sectionObserver.observe(section);
+});
