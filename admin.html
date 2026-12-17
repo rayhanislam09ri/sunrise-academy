@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin Panel — Sunrise Academy</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E">
+<style>
+:root{--ink:#17233b;--muted:#5b6b82;--brand:#1d4ed8;--brand-dark:#1e3a8a;--accent:#f59e0b;--bg-alt:#f3f7ff;--line:#dbe6f5;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg-alt);line-height:1.6}
+.container{width:min(1140px,92%);margin-inline:auto}
+header{background:linear-gradient(135deg,var(--brand-dark),var(--brand));color:#fff;padding:1.6rem 0}
+header .container{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+header h1{font-size:1.5rem}
+header small{opacity:.85;display:block}
+header a{color:#fff;font-weight:700;background:rgba(255,255,255,.16);padding:.55rem 1.1rem;border-radius:999px;text-decoration:none}
+main{padding:2rem 0 3rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-bottom:1.6rem}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;text-align:center}
+.stat span{font-size:1.8rem}
+.stat strong{display:block;font-size:1.9rem;color:var(--brand-dark)}
+.stat p{color:var(--muted);font-weight:600}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;margin-bottom:1.6rem}
+.panel h2{margin-bottom:1rem;font-size:1.2rem}
+.toolbar{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1rem}
+.toolbar input{flex:1 1 240px;padding:.7rem 1.1rem;border:2px solid var(--line);border-radius:999px;font:inherit;outline:none}
+.toolbar input:focus{border-color:var(--brand)}
+.btn{border:none;border-radius:999px;padding:.7rem 1.3rem;font:inherit;font-weight:700;cursor:pointer;background:var(--brand);color:#fff}
+.btn.danger{background:#dc2626}
+.btn.ghost{background:#fff;color:var(--brand);border:2px solid var(--brand)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th{background:var(--brand);color:#fff;text-align:left;padding:.7rem .9rem;white-space:nowrap}
+td{padding:.65rem .9rem;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:var(--bg-alt)}
+.del{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:999px;padding:.3rem .8rem;font-weight:700;cursor:pointer}
+.empty{text-align:center;color:var(--muted);padding:2rem 0}
+.notice-item{display:flex;gap:1rem;padding:.8rem 0;border-top:1px solid var(--line)}
+.notice-item:first-of-type{border-top:none}
+.notice-date{background:var(--brand);color:#fff;border-radius:10px;text-align:center;padding:.4rem .7rem;min-width:64px;height:fit-content;font-size:.85rem}
+.notice-date strong{display:block;font-size:1.15rem;line-height:1.1}
+.notice-item p{color:var(--muted);font-size:.92rem}
+.class-counts{display:flex;gap:.6rem;flex-wrap:wrap}
+.class-counts span{background:var(--bg-alt);border:1px solid var(--line);border-radius:999px;padding:.4rem .95rem;font-weight:700}
+footer{text-align:center;color:var(--muted);padding:1.4rem 0 2.2rem;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div>
+      <h1>🎓 Sunrise Academy — Admin Panel</h1>
+      <small>Admission applications saved in this browser (demo dashboard)</small>
+    </div>
+    <a href="index.html">← Back to Website</a>
+  </div>
+</header>
+
+<main class="container">
+  <section class="stats">
+    <div class="stat"><span>📝</span><strong id="statTotal">0</strong><p>Total Applications</p></div>
+    <div class="stat"><span>🆕</span><strong id="statToday">0</strong><p>Received Today</p></div>
+    <div class="stat"><span>🏫</span><strong id="statClasses">0</strong><p>Classes Applied For</p></div>
+    <div class="stat"><span>📌</span><strong>5</strong><p>Active Notices</p></div>
+  </section>
+
+  <section class="panel">
+    <h2>Admission Applications</h2>
+    <div class="toolbar">
+      <input type="search" id="adminSearch" placeholder="🔍 Search by name, phone, class or reference ID..." aria-label="Search applications">
+      <button class="btn ghost" id="exportCsv" type="button">⬇ Export CSV</button>
+      <button class="btn danger" id="clearAll" type="button">Clear All</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Reference ID</th><th>Student</th><th>Class</th><th>Guardian Mobile</th><th>Previous School</th><th>Submitted</th><th>Action</th></tr></thead>
+        <tbody id="appRows"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="appEmpty" hidden>No applications yet. Submit the admission form on the website and it will appear here.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Applications by Class</h2>
+    <div class="class-counts" id="classCounts"><span>No data yet</span></div>
+  </section>
+
+  <section class="panel">
+    <h2>Notice Board (published)</h2>
+    <div id="adminNotices"></div>
+  </section>
+</main>
+
+<footer>Sunrise Academy Admin Panel · Demo data lives in your browser localStorage only.</footer>
+
+<script>
+"use strict";
+const STORAGE_KEY = "sunriseApplications";
+const NOTICES = [
+  { day: "20", month: "Dec 2026", title: "Admission Open — Session 2027", text: "Admission forms for Play Group to Class 9 and HSC 1st Year are available online and at the campus office." },
+  { day: "28", month: "Dec 2026", title: "Annual Result Publication", text: "Results of the annual examination (Class 1–9) will be published at 11:00 AM in the school auditorium." },
+  { day: "05", month: "Jan 2027", title: "New Session Classes Begin", text: "Classes for the new academic session start on 5 January." },
+  { day: "12", month: "Jan 2027", title: "Annual Sports Day", text: "Annual sports competition will be held on the school field." },
+  { day: "20", month: "Jan 2027", title: "Science Fair & Project Exhibition", text: "Students of Class 6–12 can submit science projects." },
+];
+
+const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g,
+  (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+
+function loadApplications() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+  catch { return []; }
+}
+function saveApplications(apps) { localStorage.setItem(STORAGE_KEY, JSON.stringify(apps)); }
+
+function renderAdmin() {
+  const apps = loadApplications();
+  const query = document.getElementById("adminSearch").value.trim().toLowerCase();
+  const today = new Date().toDateString();
+
+  document.getElementById("statTotal").textContent = apps.length;
+  document.getElementById("statToday").textContent =
+    apps.filter((a) => new Date(a.submittedAt).toDateString() === today).length;
+  document.getElementById("statClasses").textContent = new Set(apps.map((a) => a.className)).size;
+
+  const visible = apps.filter((a) => !query ||
+    [a.id, a.name, a.phone, a.className].join(" ").toLowerCase().includes(query));
+  document.getElementById("appRows").innerHTML = visible.map((a) => `
+    <tr>
+      <td><strong>${escapeHtml(a.id)}</strong></td>
+      <td>${escapeHtml(a.name)}</td>
+      <td>${escapeHtml(a.className)}</td>
+      <td>${escapeHtml(a.phone)}</td>
+      <td>${escapeHtml(a.previousSchool || "—")}</td>
+      <td>${escapeHtml(new Date(a.submittedAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }))}</td>
+      <td><button class="del" data-del="${escapeHtml(a.id)}" type="button">Delete</button></td>
+    </tr>`).join("");
+  document.getElementById("appEmpty").hidden = visible.length > 0;
+
+  const counts = {};
+  apps.forEach((a) => { counts[a.className] = (counts[a.className] || 0) + 1; });
+  const entries = Object.entries(counts).sort((x, y) => y[1] - x[1]);
+  document.getElementById("classCounts").innerHTML = entries.length
+    ? entries.map(([cls, n]) => `<span>${escapeHtml(cls)}: ${n}</span>`).join("")
+    : "<span>No data yet</span>";
+}
+
+document.getElementById("adminSearch").addEventListener("input", renderAdmin);
+document.getElementById("appRows").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-del]");
+  if (!btn) return;
+  if (!confirm("Delete application " + btn.dataset.del + "?")) return;
+  saveApplications(loadApplications().filter((a) => a.id !== btn.dataset.del));
+  renderAdmin();
+});
+document.getElementById("clearAll").addEventListener("click", () => {
+  if (!loadApplications().length) return;
+  if (!confirm("Delete ALL saved applications from this browser?")) return;
+  saveApplications([]);
+  renderAdmin();
+});
+document.getElementById("exportCsv").addEventListener("click", () => {
+  const apps = loadApplications();
+  if (!apps.length) { alert("No applications to export yet."); return; }
+  const cell = (v) => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+  const rows = [["Reference ID", "Student", "Class", "Guardian Mobile", "Date of Birth", "Previous School", "Message", "Submitted"],
+    ...apps.map((a) => [a.id, a.name, a.className, a.phone, a.dob, a.previousSchool, a.message, a.submittedAt])];
+  const blob = new Blob([rows.map((r) => r.map(cell).join(",")).join("\n")], { type: "text/csv" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "sunrise-applications.csv";
+  link.click();
+  URL.revokeObjectURL(link.href);
+});
+
+document.getElementById("adminNotices").innerHTML = NOTICES.map((n) => `
+  <div class="notice-item">
+    <div class="notice-date"><strong>${n.day}</strong>${n.month}</div>
+    <div><strong>${escapeHtml(n.title)}</strong><p>${escapeHtml(n.text)}</p></div>
+  </div>`).join("");
+
+renderAdmin();
+</script>
+</body>
+</html>
