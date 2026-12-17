@@ -181,3 +181,19 @@ img{max-width:100%}
 .result-table th{background:var(--brand);color:#fff;padding:.8rem 1rem;text-align:left}
 .result-table td{padding:.75rem 1rem;border-top:1px solid var(--line)}
 .result-table tbody tr:nth-child(even){background:var(--bg-alt)}
+
+/* Campus gallery cards */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+@media(max-width:900px){.gallery-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.gallery-grid{grid-template-columns:1fr}}
+.gallery-card{border-radius:var(--radius);overflow:hidden;color:#fff;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;padding:1.4rem;position:relative;transition:.2s}
+.gallery-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.gallery-card span{font-size:3.2rem;position:absolute;top:1rem;right:1.2rem;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+.gallery-card figcaption strong{display:block;font-size:1.1rem}
+.gallery-card figcaption small{opacity:.92}
+.g1{background:linear-gradient(135deg,#1d4ed8,#38bdf8)}
+.g2{background:linear-gradient(135deg,#059669,#34d399)}
+.g3{background:linear-gradient(135deg,#7c3aed,#a78bfa)}
+.g4{background:linear-gradient(135deg,#b45309,#f59e0b)}
+.g5{background:linear-gradient(135deg,#15803d,#4ade80)}
+.g6{background:linear-gradient(135deg,#0f766e,#2dd4bf)}
