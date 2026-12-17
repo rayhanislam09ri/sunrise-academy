@@ -118,7 +118,18 @@
   <div class="container">
     <p class="eyebrow">Notice Board</p>
     <h2 class="section-title">Latest Notices &amp; Events</h2>
+    <div class="notice-tools">
+      <input type="search" id="noticeSearch" placeholder="🔍 Search notices, e.g. admission, sports..." aria-label="Search notices">
+      <select id="noticeFilter" aria-label="Filter notices by category">
+        <option value="all">All categories</option>
+        <option value="admission">Admission</option>
+        <option value="result">Results</option>
+        <option value="academic">Academic</option>
+        <option value="event">Events</option>
+      </select>
+    </div>
     <div class="notice-list" id="noticeList"></div>
+    <p class="empty-msg" id="noticeEmpty" hidden>No notice matches your search.</p>
   </div>
 </section>
 

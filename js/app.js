@@ -30,15 +30,15 @@ const COURSES = [
 ];
 
 const NOTICES = [
-  { day: "20", month: "Dec 2026", title: "Admission Open — Session 2027", badge: "New",
+  { day: "20", month: "Dec 2026", title: "Admission Open — Session 2027", badge: "New", category: "admission",
     text: "Admission forms for Play Group to Class 9 and HSC 1st Year are available online and at the campus office. Limited seats." },
-  { day: "28", month: "Dec 2026", title: "Annual Result Publication",
+  { day: "28", month: "Dec 2026", title: "Annual Result Publication", category: "result",
     text: "Results of the annual examination (Class 1–9) will be published at 11:00 AM in the school auditorium. Guardians are requested to attend." },
-  { day: "05", month: "Jan 2027", title: "New Session Classes Begin",
+  { day: "05", month: "Jan 2027", title: "New Session Classes Begin", category: "academic",
     text: "Classes for the new academic session start on 5 January. Students must collect new books and the class routine by 3 January." },
-  { day: "12", month: "Jan 2027", title: "Annual Sports Day",
+  { day: "12", month: "Jan 2027", title: "Annual Sports Day", category: "event",
     text: "Annual sports competition will be held on the school field. Interested students should register with their class teacher by 8 January." },
-  { day: "20", month: "Jan 2027", title: "Science Fair & Project Exhibition",
+  { day: "20", month: "Jan 2027", title: "Science Fair & Project Exhibition", category: "event",
     text: "Students of Class 6–12 can submit science projects. Best three projects will receive certificates and prizes." },
 ];
 
@@ -128,7 +128,21 @@ document.getElementById("filterRow").addEventListener("click", (e) => {
 renderCourses();
 
 /* ---------- Notices ---------- */
-document.getElementById("noticeList").innerHTML = NOTICES.map((notice) => `
+const noticeSearch = document.getElementById("noticeSearch");
+const noticeFilter = document.getElementById("noticeFilter");
+const noticeEmpty = document.getElementById("noticeEmpty");
+
+function renderNotices() {
+  const query = noticeSearch.value.trim().toLowerCase();
+  const category = noticeFilter.value;
+  const visible = NOTICES.filter((notice) => {
+    const matchesCategory = category === "all" || notice.category === category;
+    const matchesSearch = !query ||
+      notice.title.toLowerCase().includes(query) ||
+      notice.text.toLowerCase().includes(query);
+    return matchesCategory && matchesSearch;
+  });
+  document.getElementById("noticeList").innerHTML = visible.map((notice) => `
   <article class="notice">
     <div class="notice-date"><strong>${notice.day}</strong>${notice.month}</div>
     <div>
@@ -136,6 +150,11 @@ document.getElementById("noticeList").innerHTML = NOTICES.map((notice) => `
       <p>${notice.text}</p>
     </div>
   </article>`).join("");
+  noticeEmpty.hidden = visible.length > 0;
+}
+noticeSearch.addEventListener("input", renderNotices);
+noticeFilter.addEventListener("change", renderNotices);
+renderNotices();
 
 document.getElementById("miniNotice").innerHTML = NOTICES.slice(0, 3).map((notice) => `
   <li><strong>${notice.title}</strong><small>${notice.day} ${notice.month}</small></li>`).join("");
