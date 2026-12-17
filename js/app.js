@@ -331,3 +331,6 @@ function showSuccessSummary(application) {
   box.hidden = false;
   box.scrollIntoView({ behavior: "smooth", block: "center" });
 }
+
+/* Print application button */
+document.getElementById("printBtn").addEventListener("click", () => window.print());

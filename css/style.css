@@ -224,3 +224,12 @@ img{max-width:100%}
 .success-details div{background:#fff;border:1px solid #bbf7d0;border-radius:12px;padding:.8rem 1rem}
 .success-details dt{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
 .success-details dd{font-weight:800;color:var(--brand-dark);word-break:break-word}
+
+/* Print styles for the application summary */
+.print-btn{margin-top:1.2rem}
+@media print{
+  .topbar,.navbar,.hero,#about,#courses,#notice,#teachers,#results,#gallery,#faq,.footer,.toast,.admission-form,#admission .admission-grid>div:first-child{display:none!important}
+  .section{padding:0}
+  .success-box{display:block!important;border:2px solid #14532d;box-shadow:none}
+  body{background:#fff}
+}
