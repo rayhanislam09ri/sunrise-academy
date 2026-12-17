@@ -368,8 +368,62 @@ function addChatMessage(text, who) {
   chatMessages.scrollTop = chatMessages.scrollHeight;
   return bubble;
 }
+/* Chatbot answers built from the live course / notice / teacher data (English + Bangla) */
+const CHAT_KNOWLEDGE = [
+  { keys: ["fee", "fees", "tuition", "cost", "price", "বেতন", "ফি", "খরচ", "টাকা"],
+    answer: () => "Monthly tuition (2027):\n" +
+      COURSES.filter((c) => c.level !== "extra").slice(0, 6)
+        .map((c) => "• " + c.title + " — " + c.fee).join("\n") +
+      "\nSibling discount 20%, merit scholarship available." },
+  { keys: ["admission", "apply", "enrol", "enroll", "join", "ভর্তি", "আবেদন"],
+    answer: () => "Admission for Session 2027 is open (Play Group to Class 9 and HSC 1st Year).\n" +
+      "1) Fill the online form in the Admission section\n2) Attend a short assessment\n" +
+      "3) Confirm the seat with the admission fee.\nOffice: Sat–Thu, 9 AM – 3 PM." },
+  { keys: ["course", "class", "subject", "program", "কোর্স", "ক্লাস", "বিষয়"],
+    answer: () => "We offer " + COURSES.length + " programmes:\n" +
+      COURSES.map((c) => c.icon + " " + c.title + " (" + c.fee + ")").join("\n") +
+      "\nUse the Courses section search to filter by level." },
+  { keys: ["notice", "news", "event", "sports", "fair", "নোটিশ", "খবর", "অনুষ্ঠান"],
+    answer: () => "Latest notices:\n" +
+      NOTICES.slice(0, 3).map((n) => "📌 " + n.title + " — " + n.day + " " + n.month).join("\n") +
+      "\nSee the Notice Board section for details." },
+  { keys: ["teacher", "faculty", "principal", "শিক্ষক", "প্রধান"],
+    answer: () => "Our faculty has 145 teachers. A few of them:\n" +
+      TEACHERS.slice(0, 4).map((t) => "• " + t.name + " — " + t.role).join("\n") +
+      "\nSearch all teachers in the Teachers section." },
+  { keys: ["result", "gpa", "pass", "রেজাল্ট", "ফলাফল"],
+    answer: () => "Board results 2026: SSC pass rate 98% with 67 GPA-5, HSC pass rate 96% with 41 GPA-5. " +
+      "Full table is in the Results section. 🏆" },
+  { keys: ["where", "location", "address", "campus", "ঠিকানা", "কোথায়", "অবস্থান"],
+    answer: () => "📍 Sunrise Academy, Bank Colony, Savar, Dhaka-1340. " +
+      "Bus service is available on Savar, Ashulia and Dhamrai routes." },
+  { keys: ["time", "open", "hour", "when", "সময়", "কখন", "খোলা"],
+    answer: () => "🕘 School hours: Saturday to Thursday, 8:00 AM – 4:00 PM. " +
+      "Admission office: 9 AM – 3 PM. New session classes begin 5 January 2027." },
+  { keys: ["contact", "phone", "call", "email", "যোগাযোগ", "ফোন", "নম্বর"],
+    answer: () => "📞 +880 1700-000000\n✉️ info@sunriseacademy.edu.bd\nSat–Thu, 8 AM – 4 PM." },
+  { keys: ["bus", "transport", "বাস", "যাতায়াত"],
+    answer: () => "🚌 Yes, our own buses run on Savar, Ashulia and Dhamrai routes with trained attendants. " +
+      "Ask the office for your route and transport fee." },
+  { keys: ["hello", "hi", "assalamu", "salam", "হ্যালো", "আসসালামু"],
+    answer: () => "Wa Alaikum Assalam! 👋 How can I help — admission, fees, courses, notices or teachers?" },
+  { keys: ["thank", "ধন্যবাদ"],
+    answer: () => "You are most welcome! 😊 Anything else about Sunrise Academy?" },
+];
+
 function botReply(text) {
-  return "Thanks for your question! Our office can help at +880 1700-000000 (Sat–Thu, 8 AM – 4 PM).";
+  const q = text.toLowerCase();
+  // Direct course match, e.g. "HSC Science fee?"
+  const course = COURSES.find((c) =>
+    q.includes(c.title.toLowerCase().replace(/\s*\(.*\)/, "")) && c.title.length > 6);
+  const hit = CHAT_KNOWLEDGE.find((item) => item.keys.some((k) => q.includes(k)));
+  if (course && /fee|tuition|cost|বেতন|ফি/.test(q)) {
+    return course.icon + " " + course.title + " — " + course.fee + " per month.\n" + course.desc;
+  }
+  if (hit) return hit.answer();
+  if (course) return course.icon + " " + course.title + " (" + course.fee + ")\n" + course.desc;
+  return "Sorry, I could not find that. Try asking about admission, fees, courses, notices, teachers, results or location — " +
+    "or call our office: +880 1700-000000 (Sat–Thu, 8 AM – 4 PM).";
 }
 function askChat(text) {
   const question = text.trim();
