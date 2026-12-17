@@ -160,3 +160,8 @@ img{max-width:100%}
 /* Course sort dropdown */
 .course-tools select{padding:.7rem 1.1rem;border:2px solid var(--line);border-radius:999px;font:inherit;font-weight:600;background:#fff;outline:none;cursor:pointer}
 .course-tools select:focus{border-color:var(--brand)}
+
+/* Teacher search */
+.teacher-tools{display:flex;justify-content:center;margin-bottom:2rem}
+.teacher-tools input{width:min(520px,100%);padding:.85rem 1.2rem;border:2px solid var(--line);border-radius:999px;font-size:1rem;outline:none;background:#fff}
+.teacher-tools input:focus{border-color:var(--brand)}

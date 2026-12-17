@@ -166,18 +166,31 @@ renderNotices();
 document.getElementById("miniNotice").innerHTML = NOTICES.slice(0, 3).map((notice) => `
   <li><strong>${notice.title}</strong><small>${notice.day} ${notice.month}</small></li>`).join("");
 
-/* ---------- Teachers ---------- */
-document.getElementById("teacherGrid").innerHTML = TEACHERS.map((teacher) => {
-  const initials = teacher.name.replace(/^(Md\.|Engr\.)\s*/, "").split(" ")
-    .slice(0, 2).map((word) => word[0]).join("");
-  return `
+/* ---------- Teachers: render and search ---------- */
+const teacherSearch = document.getElementById("teacherSearch");
+const teacherEmpty = document.getElementById("teacherEmpty");
+
+function renderTeachers() {
+  const query = teacherSearch.value.trim().toLowerCase();
+  const visible = TEACHERS.filter((teacher) => !query ||
+    teacher.name.toLowerCase().includes(query) ||
+    teacher.role.toLowerCase().includes(query) ||
+    teacher.subject.toLowerCase().includes(query));
+  document.getElementById("teacherGrid").innerHTML = visible.map((teacher) => {
+    const initials = teacher.name.replace(/^(Md\.|Engr\.)\s*/, "").split(" ")
+      .slice(0, 2).map((word) => word[0]).join("");
+    return `
   <article class="teacher">
     <div class="avatar" style="background:${teacher.color}">${initials}</div>
     <h3>${teacher.name}</h3>
     <p><strong>${teacher.role}</strong></p>
     <p>${teacher.subject}</p>
   </article>`;
-}).join("");
+  }).join("");
+  teacherEmpty.hidden = visible.length > 0;
+}
+teacherSearch.addEventListener("input", renderTeachers);
+renderTeachers();
 
 /* ---------- Admission form ---------- */
 const form = document.getElementById("admissionForm");
