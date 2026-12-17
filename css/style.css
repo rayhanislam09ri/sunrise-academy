@@ -143,3 +143,9 @@ img{max-width:100%}
 
 /* Toast */
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#14532d;color:#fff;padding:.9rem 1.5rem;border-radius:999px;font-weight:700;box-shadow:var(--shadow);z-index:100;max-width:92%;text-align:center}
+
+/* Accessibility: skip link and visible focus */
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--brand-dark);color:#fff;padding:.7rem 1.2rem;border-radius:0 0 12px 0;font-weight:700;z-index:200}
+.skip-link:focus{left:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
