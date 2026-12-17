@@ -165,3 +165,19 @@ img{max-width:100%}
 .teacher-tools{display:flex;justify-content:center;margin-bottom:2rem}
 .teacher-tools input{width:min(520px,100%);padding:.85rem 1.2rem;border:2px solid var(--line);border-radius:999px;font-size:1rem;outline:none;background:#fff}
 .teacher-tools input:focus{border-color:var(--brand)}
+
+/* Achievements and board results */
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-bottom:2rem}
+@media(max-width:900px){.result-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.result-grid{grid-template-columns:1fr}}
+.result-card{background:linear-gradient(160deg,#fff,var(--bg-alt));border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem;text-align:center;transition:.2s}
+.result-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.result-card span{font-size:2rem}
+.result-card strong{display:block;font-size:2rem;color:var(--brand-dark);margin:.3rem 0}
+.result-card p{font-weight:700}
+.result-card small{color:var(--muted)}
+.result-table-wrap{overflow-x:auto;max-width:820px;margin-inline:auto}
+.result-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.result-table th{background:var(--brand);color:#fff;padding:.8rem 1rem;text-align:left}
+.result-table td{padding:.75rem 1rem;border-top:1px solid var(--line)}
+.result-table tbody tr:nth-child(even){background:var(--bg-alt)}
