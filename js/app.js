@@ -233,9 +233,44 @@ form.addEventListener("submit", (e) => {
   saved.push(application);
   localStorage.setItem("sunriseApplications", JSON.stringify(saved));
 
+  localStorage.removeItem(DRAFT_KEY);
+  draftNote.hidden = true;
   form.reset();
   showToast(`✅ Application received! Your ID is ${application.id}. We will call ${phone} soon.`);
 });
 
 /* ---------- Footer year ---------- */
 document.getElementById("year").textContent = new Date().getFullYear();
+
+/* Admission draft autosave (localStorage) */
+const DRAFT_KEY = "sunriseAdmissionDraft";
+const DRAFT_FIELDS = ["fName", "fPhone", "fClass", "fDob", "fPrev", "fMsg"];
+const draftNote = document.getElementById("draftNote");
+
+function saveDraft() {
+  const draft = {};
+  DRAFT_FIELDS.forEach((id) => { draft[id] = document.getElementById(id).value; });
+  if (Object.values(draft).some((v) => v.trim())) {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    draftNote.hidden = false;
+  }
+}
+function restoreDraft() {
+  try {
+    const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+    if (!draft) return;
+    DRAFT_FIELDS.forEach((id) => { if (draft[id]) document.getElementById(id).value = draft[id]; });
+    draftNote.hidden = false;
+  } catch { /* ignore a corrupted draft */ }
+}
+DRAFT_FIELDS.forEach((id) => {
+  document.getElementById(id).addEventListener("input", saveDraft);
+  document.getElementById(id).addEventListener("change", saveDraft);
+});
+document.getElementById("clearDraft").addEventListener("click", () => {
+  localStorage.removeItem(DRAFT_KEY);
+  form.reset();
+  draftNote.hidden = true;
+  showToast("Draft cleared.");
+});
+restoreDraft();

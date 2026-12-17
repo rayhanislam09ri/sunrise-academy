@@ -206,3 +206,7 @@ img{max-width:100%}
 .faq summary::after{content:"+";color:var(--brand);font-size:1.3rem;line-height:1}
 .faq[open] summary::after{content:"–"}
 .faq p{color:var(--muted);margin-top:.7rem}
+
+/* Draft autosave note */
+.draft-note{text-align:center;color:var(--muted);font-size:.85rem}
+.draft-note button{background:none;border:none;color:var(--brand);font-weight:700;cursor:pointer;text-decoration:underline;font:inherit;font-size:.85rem}
