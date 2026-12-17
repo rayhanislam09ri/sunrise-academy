@@ -276,6 +276,7 @@ form.addEventListener("submit", (e) => {
   saved.push(application);
   localStorage.setItem("sunriseApplications", JSON.stringify(saved));
 
+  showSuccessSummary(application);
   localStorage.removeItem(DRAFT_KEY);
   draftNote.hidden = true;
   form.reset();
@@ -317,3 +318,16 @@ document.getElementById("clearDraft").addEventListener("click", () => {
   showToast("Draft cleared.");
 });
 restoreDraft();
+
+/* Application success summary */
+function showSuccessSummary(application) {
+  document.getElementById("sId").textContent = application.id;
+  document.getElementById("sName").textContent = application.name;
+  document.getElementById("sClass").textContent = application.className;
+  document.getElementById("sPhone").textContent = application.phone;
+  document.getElementById("sDate").textContent =
+    new Date(application.submittedAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+  const box = document.getElementById("successBox");
+  box.hidden = false;
+  box.scrollIntoView({ behavior: "smooth", block: "center" });
+}

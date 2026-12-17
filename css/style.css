@@ -214,3 +214,13 @@ img{max-width:100%}
 /* Inline form errors */
 .field-error{color:#b91c1c;font-size:.85rem;font-weight:600}
 .admission-form input.invalid,.admission-form select.invalid{border-color:#dc2626;background:#fef2f2}
+
+/* Application success summary box */
+.success-box{grid-column:1/-1;background:#f0fdf4;border:2px solid #22c55e;border-radius:20px;padding:1.8rem}
+.success-box[hidden]{display:none}
+.success-box h3{color:#14532d;margin-bottom:.4rem}
+.success-box p{color:#166534}
+.success-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-top:1.2rem}
+.success-details div{background:#fff;border:1px solid #bbf7d0;border-radius:12px;padding:.8rem 1rem}
+.success-details dt{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.success-details dd{font-weight:800;color:var(--brand-dark);word-break:break-word}
