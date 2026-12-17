@@ -352,3 +352,49 @@ const sectionObserver = new IntersectionObserver((entries) => {
   const section = document.getElementById(id);
   if (section) sectionObserver.observe(section);
 });
+
+/* AI Assistant chatbot UI */
+const chatFab = document.getElementById("chatFab");
+const chatPanel = document.getElementById("chatPanel");
+const chatMessages = document.getElementById("chatMessages");
+const chatInput = document.getElementById("chatInput");
+let chatGreeted = false;
+
+function addChatMessage(text, who) {
+  const bubble = document.createElement("div");
+  bubble.className = "chat-msg " + who;
+  bubble.textContent = text;
+  chatMessages.appendChild(bubble);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+  return bubble;
+}
+function botReply(text) {
+  return "Thanks for your question! Our office can help at +880 1700-000000 (Sat–Thu, 8 AM – 4 PM).";
+}
+function askChat(text) {
+  const question = text.trim();
+  if (!question) return;
+  addChatMessage(question, "user");
+  const typing = addChatMessage("…", "bot typing");
+  setTimeout(() => { typing.textContent = botReply(question); typing.classList.remove("typing"); }, 450);
+}
+function toggleChat(open) {
+  chatPanel.hidden = !open;
+  chatFab.setAttribute("aria-expanded", String(open));
+  if (open && !chatGreeted) {
+    chatGreeted = true;
+    addChatMessage("Assalamu Alaikum! 👋 I am the Sunrise Academy AI Assistant. Ask me about admission, fees, courses, notices or teachers — English or বাংলায়।", "bot");
+  }
+  if (open) chatInput.focus();
+}
+chatFab.addEventListener("click", () => toggleChat(chatPanel.hidden));
+document.getElementById("chatClose").addEventListener("click", () => toggleChat(false));
+document.getElementById("chatForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  askChat(chatInput.value);
+  chatInput.value = "";
+});
+document.getElementById("chatQuick").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-q]");
+  if (btn) askChat(btn.dataset.q);
+});
