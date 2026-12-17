@@ -156,3 +156,7 @@ img{max-width:100%}
 .notice-tools input:focus{border-color:var(--brand)}
 .notice-tools select{padding:.8rem 1rem;border:2px solid var(--line);border-radius:999px;font:inherit;font-weight:600;background:#fff;outline:none}
 .notice-tools select:focus{border-color:var(--brand)}
+
+/* Course sort dropdown */
+.course-tools select{padding:.7rem 1.1rem;border:2px solid var(--line);border-radius:999px;font:inherit;font-weight:600;background:#fff;outline:none;cursor:pointer}
+.course-tools select:focus{border-color:var(--brand)}

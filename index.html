@@ -100,6 +100,12 @@
 
     <div class="course-tools">
       <input type="search" id="courseSearch" placeholder="🔍 Search course, e.g. Science, HSC, Class 6...">
+      <select id="courseSort" aria-label="Sort courses">
+        <option value="default">Sort: Featured</option>
+        <option value="fee-asc">Sort: Fee (low to high)</option>
+        <option value="fee-desc">Sort: Fee (high to low)</option>
+        <option value="name">Sort: Name (A–Z)</option>
+      </select>
       <div class="filter-row" id="filterRow">
         <button class="chip active" data-filter="all">All</button>
         <button class="chip" data-filter="primary">Primary</button>

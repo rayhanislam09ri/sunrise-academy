@@ -88,10 +88,12 @@ const courseGrid = document.getElementById("courseGrid");
 const courseEmpty = document.getElementById("courseEmpty");
 const courseSearch = document.getElementById("courseSearch");
 let activeFilter = "all";
+const courseSort = document.getElementById("courseSort");
+const feeValue = (course) => Number(course.fee.replace(/[^0-9]/g, "")) || 0;
 
 function renderCourses() {
   const query = courseSearch.value.trim().toLowerCase();
-  const visible = COURSES.filter((course) => {
+  let visible = COURSES.filter((course) => {
     const matchesFilter = activeFilter === "all" || course.level === activeFilter;
     const matchesSearch = !query ||
       course.title.toLowerCase().includes(query) ||
@@ -99,6 +101,10 @@ function renderCourses() {
       LEVEL_LABEL[course.level].toLowerCase().includes(query);
     return matchesFilter && matchesSearch;
   });
+
+  if (courseSort.value === "fee-asc") visible = [...visible].sort((a, b) => feeValue(a) - feeValue(b));
+  if (courseSort.value === "fee-desc") visible = [...visible].sort((a, b) => feeValue(b) - feeValue(a));
+  if (courseSort.value === "name") visible = [...visible].sort((a, b) => a.title.localeCompare(b.title));
 
   courseGrid.innerHTML = visible.map((course) => `
     <article class="course">
@@ -117,6 +123,7 @@ function renderCourses() {
 }
 
 courseSearch.addEventListener("input", renderCourses);
+courseSort.addEventListener("change", renderCourses);
 document.getElementById("filterRow").addEventListener("click", (e) => {
   const chip = e.target.closest(".chip");
   if (!chip) return;
