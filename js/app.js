@@ -203,20 +203,63 @@ function showToast(message) {
   setTimeout(() => { toast.hidden = true; }, 4500);
 }
 
+/* Inline field validation helpers */
+function normalizePhone(raw) {
+  let digits = raw.replace(/[\s\-()]/g, "");
+  if (digits.startsWith("+880")) digits = "0" + digits.slice(4);
+  else if (digits.startsWith("880")) digits = "0" + digits.slice(3);
+  return digits;
+}
+function setFieldError(inputId, errorId, message) {
+  const input = document.getElementById(inputId);
+  const error = document.getElementById(errorId);
+  error.textContent = message || "";
+  error.hidden = !message;
+  input.classList.toggle("invalid", Boolean(message));
+  input.setAttribute("aria-invalid", message ? "true" : "false");
+  return !message;
+}
+function validateName() {
+  const name = document.getElementById("fName").value.trim();
+  if (name.length < 3) return setFieldError("fName", "errName", "Please enter the student's full name (at least 3 characters).");
+  if (!/^[A-Za-z\u0980-\u09FF .'-]+$/.test(name)) return setFieldError("fName", "errName", "Name should contain letters only, no numbers or symbols.");
+  return setFieldError("fName", "errName", "");
+}
+function validatePhone() {
+  const phone = normalizePhone(document.getElementById("fPhone").value.trim());
+  if (!/^01[3-9]\d{8}$/.test(phone)) {
+    return setFieldError("fPhone", "errPhone", "Enter a valid Bangladeshi mobile number, e.g. 01712345678 or +8801712345678.");
+  }
+  return setFieldError("fPhone", "errPhone", "");
+}
+function validateClass() {
+  return setFieldError("fClass", "errClass",
+    document.getElementById("fClass").value ? "" : "Please select the class you are applying for.");
+}
+function validateDob() {
+  const value = document.getElementById("fDob").value;
+  if (!value) return setFieldError("fDob", "errDob", "");
+  const dob = new Date(value + "T00:00:00");
+  const age = (Date.now() - dob.getTime()) / (365.25 * 24 * 3600 * 1000);
+  if (Number.isNaN(age) || age < 3 || age > 25) {
+    return setFieldError("fDob", "errDob", "Date of birth looks wrong — student age should be between 3 and 25 years.");
+  }
+  return setFieldError("fDob", "errDob", "");
+}
+[["fName", validateName], ["fPhone", validatePhone], ["fClass", validateClass], ["fDob", validateDob]]
+  .forEach(([id, check]) => document.getElementById(id).addEventListener("blur", check));
+
 form.addEventListener("submit", (e) => {
   e.preventDefault();
   const name = document.getElementById("fName").value.trim();
-  const phone = document.getElementById("fPhone").value.trim();
+  const phone = normalizePhone(document.getElementById("fPhone").value.trim());
   const className = document.getElementById("fClass").value;
 
-  const problems = [];
-  if (name.length < 3) problems.push("Please enter the student's full name.");
-  if (!/^01[3-9]\d{8}$/.test(phone)) problems.push("Enter a valid 11-digit mobile number (01XXXXXXXXX).");
-  if (!className) problems.push("Please select the class you are applying for.");
-
-  if (problems.length) {
-    formError.innerHTML = problems.join("<br>");
+  const valid = [validateName(), validatePhone(), validateClass(), validateDob()].every(Boolean);
+  if (!valid) {
+    formError.textContent = "Please fix the highlighted fields and try again.";
     formError.hidden = false;
+    form.querySelector(".invalid")?.focus();
     return;
   }
   formError.hidden = true;

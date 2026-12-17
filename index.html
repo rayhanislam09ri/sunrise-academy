@@ -215,13 +215,15 @@
     <form class="admission-form" id="admissionForm" novalidate>
       <h3>Admission Application</h3>
       <label>Student Name *
-        <input type="text" id="fName" placeholder="e.g. Ariful Islam" required>
+        <input type="text" id="fName" placeholder="e.g. Ariful Islam" autocomplete="name" aria-describedby="errName" required>
+        <small class="field-error" id="errName" hidden></small>
       </label>
       <label>Guardian Mobile *
-        <input type="tel" id="fPhone" placeholder="01XXXXXXXXX" required>
+        <input type="tel" id="fPhone" placeholder="01XXXXXXXXX" inputmode="tel" autocomplete="tel" aria-describedby="errPhone" required>
+        <small class="field-error" id="errPhone" hidden></small>
       </label>
       <label>Applying for Class *
-        <select id="fClass" required>
+        <select id="fClass" aria-describedby="errClass" required>
           <option value="">Select class</option>
           <option>Play Group</option><option>Nursery</option><option>Class 1</option>
           <option>Class 2</option><option>Class 3</option><option>Class 4</option>
@@ -230,9 +232,11 @@
           <option>Class 9 (Business Studies)</option><option>Class 9 (Humanities)</option>
           <option>HSC Science</option><option>HSC Business Studies</option><option>HSC Humanities</option>
         </select>
+        <small class="field-error" id="errClass" hidden></small>
       </label>
       <label>Date of Birth
-        <input type="date" id="fDob">
+        <input type="date" id="fDob" aria-describedby="errDob">
+        <small class="field-error" id="errDob" hidden></small>
       </label>
       <label>Previous School (if any)
         <input type="text" id="fPrev" placeholder="Previous school name">
